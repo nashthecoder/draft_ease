@@ -1,0 +1,228 @@
+# DraftEase – AI-Assisted Award & Judgment Drafting Tool
+
+**Product Name**: DraftEase  
+**Version**: 1.0 (MVP)  
+**Current Date**: January 19, 2026  
+**Target Public Launch**: July 2026
+
+---
+
+## PRD – Product Requirements Document
+
+### 1. Purpose & Vision
+
+DraftEase is a **secure, web-based SaaS platform** designed to help lawyers, judges, arbitrators, and mediators draft high-quality awards and judgments significantly faster.
+
+**Core Problem Solved**  
+Drafters currently spend excessive time:  
+- Reading lengthy submissions  
+- Summarizing facts and arguments  
+- Verifying case law  
+- Writing awards from scratch  
+
+→ leading to delays, fatigue, and potential oversights.
+
+**How DraftEase Helps**  
+- Automatically summarizes uploaded case documents  
+- Searches trusted public sources (e.g., Kenya Law Reports) for relevant precedents  
+- Generates 1–2 sample draft awards tailored to the drafter’s style  
+- Organizes everything securely and confidentially  
+
+**Success in 6–12 Months**  
+Drafters reduce research and drafting time by **at least 50%**, produce consistent yet personalized awards, and gain confidence in covering key facts and precedents accurately.
+
+### 2. Target Users
+
+**Primary Users (Drafters)**  
+- Lawyers  
+- Judges  
+- Arbitrators and mediators (any professional background)  
+
+**Secondary Users**  
+- Admin (platform owner or firm administrator) – manages users and monitors usage  
+
+**Important**: No access for clients or parties — confidentiality strictly enforced.
+
+### 3. Key Features – MVP Scope
+
+1. Secure User Accounts  
+   - Sign up/login with email + password  
+   - Private workspace per drafter  
+
+2. Case Management  
+   - Create new cases (title, parties, key dates, matter type)  
+   - Dashboard with active/completed cases  
+   - Calendar view for deadlines  
+
+3. Document Upload & Storage  
+   - Upload PDF/text submissions  
+   - Secure, encrypted storage  
+   - Original documents immutable  
+
+4. AI-Powered Summarization  
+   - One-click summary of all documents  
+   - Structured output: facts, claims, arguments, evidence  
+
+5. Precedent Search  
+   - Search Kenya Law Reports + other public databases from the app  
+   - Returns relevant case links with summaries  
+
+6. Draft Award Generation  
+   - Generate 1–2 sample drafts based on summary + precedents  
+   - Support personal style notes (e.g., concise, formal, narrative)  
+   - Editable rich text editor  
+   - Export as Word / PDF  
+
+7. Notifications & Reminders  
+   - Email alerts for deadlines and uploads  
+
+8. Admin Panel  
+   - View users and cases (read-only)  
+   - Basic usage analytics  
+
+9. Billing (SaaS)  
+   - Free trial → Monthly subscription tiers (via Stripe)  
+
+### 4. User Journeys
+
+**Drafter Journey**  
+1. Select Subscription  
+2. Create Account → Log in → View dashboard  
+3. Create/open case  
+4. Upload submissions  
+5. Click “Summarize” → Review summary  
+6. Run precedent search → Review results  
+7. Click “Generate Drafts” → Select style → Review samples  
+8. Edit draft → Save/export  
+9. Mark case complete  
+10. Log out
+
+**Admin Journey**  
+1. Log in (admin credentials) → View admin dashboard  
+2. Overview: list of users, total cases, active subscriptions  
+3. Search/filter users or cases  
+4. View any user’s case details (read-only)  
+5. Manage users: reset passwords, suspend, view subscription status  
+6. Access basic analytics (usage stats, system metrics, most active users)  
+7. Configure global settings (trial length, notification templates)  
+8. Log out
+
+### 5. Security & Compliance
+
+- Data encrypted at rest and in transit  
+- No external sharing of case data  
+- Audit trail of all actions  
+- Compliant with Kenyan data protection laws and arbitration confidentiality rules  
+
+### 6. Non-Goals for MVP
+
+- Real-time collaboration  
+- Private / paid case law integrations  
+- Advanced analytics & reporting  
+- Native mobile app (web-responsive only)  
+
+### 7. Measuring Success (MVP)
+
+- Time saved per award (user feedback/surveys)  
+- Active users & subscription retention  
+- AI output accuracy & usefulness (surveys)  
+- Net Promoter Score (NPS) trend  
+
+### 8. Open Questions for Lead User / Early Testers
+
+1. What specific style preferences should the AI support? (length, tone, structure examples)  
+2. Which public case law sources beyond Kenya Law Reports are most used?  
+3. Typical number of documents per case and average size?  
+4. Preferred output format for drafts (specific Word templates)?  
+5. Any must-have fields in case creation? (arbitration rules, fees, etc.)  
+6. Interest in invoicing / tracking fees per case?  
+7. Multi-user needs? (firm admins assigning cases to team members)  
+8. Priority order for future features? (mobile access, advanced search, …)
+
+---
+
+## TRD – Technical Release & Development Roadmap
+
+**Overall Approach**  
+3 phased releases with **user co-creation**  
+→ Involve lead user (lawyer) + early testers for feedback after every major milestone  
+→ Test functionality → Gather input → Iterate quickly
+
+**Timeline Target**  
+- Phase 1 complete: **April 2026**  
+- Phase 2 complete: **May 2026**  
+- Phase 3 complete / public launch: **June–July 2026**
+
+### Phase 1 – MVP Core Build (Internal Development)
+
+**Focus**: Deliver working core loop for **one full case**
+
+**Milestones & Testing**  
+1. User auth + case creation + dashboard  
+   → Demo to lead user → Feedback → Iterate  
+2. Document upload + secure storage + text extraction  
+   → User tests with real (anonymized) files → Feedback  
+3. AI summarization (OpenAI integration)  
+   → User reviews summaries on sample cases → Refine prompts  
+4. Precedent search (Kenya Law scraping/parsing)  
+   → User validates results → Adjust search logic  
+5. Draft generation + editing + export  
+   → User tests full flow → Final MVP tweaks  
+
+**Outcome**  
+Private MVP ready for alpha testing. All core features functional.
+
+### Phase 2 – Alpha Release (Closed Testing)
+
+**Audience**  
+- Lead user + 3–5 invited drafters (lawyers/arbitrators)
+
+**Scope Additions**  
+- Full MVP features  
+- Basic notifications & reminders  
+- Simple admin panel
+
+**Process**  
+- Deploy to Railway (private access)  
+- Weekly feedback sessions  
+- Fix bugs, improve AI prompts, small usability wins  
+- Test on real (confidential) cases
+
+**Milestones**  
+1. Onboarding & first case tests  
+2. AI accuracy feedback round  
+3. Usability & export format fixes  
+
+**Outcome**  
+Stable, user-validated version ready for wider testing.
+
+### Phase 3 – Beta Release (Limited Public SaaS Launch)
+
+**Audience**  
+- Up to 50 users (sign-up with waitlist or invite)  
+- Free trial period
+
+**Scope Additions**  
+- All previous improvements  
+- Stripe billing (free trial → paid tiers)  
+- Basic analytics dashboard  
+- UI polish & mobile responsiveness
+
+**Process**  
+- Public sign-up with approval  
+- In-app feedback forms + monthly calls  
+- Monitor usage, fix scaling issues  
+- Final prompt tuning based on real data
+
+**Milestones**  
+1. Billing live + first paid users  
+2. Usage analytics review  
+3. Final polish & security audit  
+
+**Outcome**  
+Production-ready SaaS launched **July 2026**, with proven value from real users. Ready for open growth.
+
+---
+
+**End of Document**  
+Last updated: January 19, 2026
